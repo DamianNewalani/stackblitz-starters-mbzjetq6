@@ -1,0 +1,107 @@
+import Image from 'next/image';
+import { Calendar, Video, ClipboardCheck, Music, Youtube, ExternalLink } from 'lucide-react';
+
+export default function ChurchBandRoster() {
+  return (
+    <main className="flex min-h-screen flex-col items-center bg-slate-50 dark:bg-zinc-950 text-slate-900 dark:text-zinc-100">
+      
+      {/* --- HERO SECTION --- */}
+      <div className="z-10 w-full max-w-6xl items-center justify-between font-mono text-sm lg:flex p-6 lg:p-12">
+        <div className="flex flex-col gap-2">
+          <h1 className="text-4xl font-bold tracking-tight font-sans">Worship Team Portal</h1>
+          <p className="text-slate-500 dark:text-zinc-400 font-sans text-lg">Grace Community Church • Sunday Morning Setlist</p>
+        </div>
+        <div className="mt-6 lg:mt-0 flex gap-4">
+          <button className="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-full font-sans font-bold transition-all shadow-lg flex items-center gap-2">
+            <ClipboardCheck size={20} />
+            Submit Availability
+          </button>
+        </div>
+      </div>
+
+      {/* --- MAIN ACTION CARDS --- */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl px-6 mb-12">
+        
+        {/* Calendar Card */}
+        <div className="bg-white dark:bg-zinc-900 p-8 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-sm hover:shadow-md transition-shadow">
+          <div className="bg-blue-100 dark:bg-blue-900/30 w-12 h-12 rounded-lg flex items-center justify-center mb-6 text-blue-600">
+            <Calendar size={28} />
+          </div>
+          <h2 className="text-xl font-bold mb-2">Service Schedule</h2>
+          <p className="text-sm text-slate-500 mb-6">Check your assigned dates for the upcoming month.</p>
+          <button className="text-blue-600 font-semibold flex items-center gap-1 hover:underline">
+            View Calendar <ExternalLink size={14} />
+          </button>
+        </div>
+
+        {/* Rehearsal Resources */}
+        <div className="bg-white dark:bg-zinc-900 p-8 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-sm hover:shadow-md transition-shadow">
+          <div className="bg-purple-100 dark:bg-purple-900/30 w-12 h-12 rounded-lg flex items-center justify-center mb-6 text-purple-600">
+            <Music size={28} />
+          </div>
+          <h2 className="text-xl font-bold mb-2">Charts & Lyrics</h2>
+          <p className="text-sm text-slate-500 mb-6">Download PDFs and chord charts for this Sunday.</p>
+          <button className="text-purple-600 font-semibold flex items-center gap-1 hover:underline">
+            Open Library <ExternalLink size={14} />
+          </button>
+        </div>
+
+        {/* Team Directory */}
+        <div className="bg-white dark:bg-zinc-900 p-8 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-sm hover:shadow-md transition-shadow">
+          <div className="bg-emerald-100 dark:bg-emerald-900/30 w-12 h-12 rounded-lg flex items-center justify-center mb-6 text-emerald-600">
+            <Video size={28} />
+          </div>
+          <h2 className="text-xl font-bold mb-2">Training</h2>
+          <p className="text-sm text-slate-500 mb-6">Instructional videos for tech, audio, and vocals.</p>
+          <button className="text-emerald-600 font-semibold flex items-center gap-1 hover:underline">
+            Watch Tutorials <ExternalLink size={14} />
+          </button>
+        </div>
+      </div>
+
+      {/* --- YOUTUBE / SETLIST SECTION --- */}
+      <section className="w-full max-w-6xl px-6 pb-24">
+        <div className="flex items-center gap-2 mb-8 border-b border-slate-200 dark:border-zinc-800 pb-4">
+          <Youtube className="text-red-600" size={32} />
+          <h2 className="text-2xl font-bold">This Week&apos;s Setlist</h2>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Video Placeholder 1 */}
+          <div className="group">
+            <div className="aspect-video w-full bg-zinc-200 dark:bg-zinc-800 rounded-xl mb-4 overflow-hidden relative border border-slate-200 dark:border-zinc-700">
+                {/* In a real app, use <iframe /> for YouTube here */}
+                <div className="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/0 transition-colors pointer-events-none">
+                    <div className="bg-red-600 p-3 rounded-full text-white shadow-xl">
+                        <Youtube size={24} fill="currentColor" />
+                    </div>
+                </div>
+                <div className="absolute bottom-4 left-4 bg-black/70 text-white px-2 py-1 text-xs rounded">05:24</div>
+            </div>
+            <h3 className="font-bold text-lg italic">"Firm Foundation (He Won't)"</h3>
+            <p className="text-slate-500 text-sm">Key: Bb | Tempo: 75 BPM</p>
+          </div>
+
+          {/* Video Placeholder 2 */}
+          <div className="group">
+            <div className="aspect-video w-full bg-zinc-200 dark:bg-zinc-800 rounded-xl mb-4 overflow-hidden relative border border-slate-200 dark:border-zinc-700">
+                <div className="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/0 transition-colors pointer-events-none">
+                    <div className="bg-red-600 p-3 rounded-full text-white shadow-xl">
+                        <Youtube size={24} fill="currentColor" />
+                    </div>
+                </div>
+                <div className="absolute bottom-4 left-4 bg-black/70 text-white px-2 py-1 text-xs rounded">04:15</div>
+            </div>
+            <h3 className="font-bold text-lg italic">"Gratitude"</h3>
+            <p className="text-slate-500 text-sm">Key: B | Tempo: 68 BPM</p>
+          </div>
+        </div>
+      </section>
+
+      {/* --- FOOTER --- */}
+      <footer className="w-full py-12 bg-white dark:bg-zinc-900 border-t border-slate-200 dark:border-zinc-800 flex flex-col items-center">
+        <p className="text-slate-400 text-sm">© 2026 Worship Team Ministries • Built for Service</p>
+      </footer>
+    </main>
+  );
+}
